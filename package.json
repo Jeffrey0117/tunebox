@@ -11,5 +11,8 @@
   "engines": {
     "node": ">=22.5.0"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "brand-footer-kit": "github:Jeffrey0117/brand-footer-kit"
+  }
 }

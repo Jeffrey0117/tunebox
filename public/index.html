@@ -24,6 +24,11 @@
          min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px;
          -webkit-tap-highlight-color: transparent; }
   .card { width: 100%; max-width: 400px; }
+  /* 站長卡(brand-footer-kit):表單下方,只覆寫它的顏色變數 */
+  body { flex-direction: column; gap: 48px; }
+  .owner-card-wrap { width: 100%; max-width: 400px; }
+  .owner-card-wrap:empty { display: none; }
+  .owner-card-wrap .bfk-owner { --bfk-fg: var(--text); --bfk-muted: var(--muted); --bfk-line: var(--border); --bfk-card: var(--surface); --bfk-accent: var(--accent); max-width: none; }
   .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
   .brand .icon { color: var(--accent); display: flex; }
   .brand .icon svg { width: 30px; height: 30px; stroke: currentColor; stroke-width: 2; fill: none;
@@ -77,6 +82,7 @@
   </button>
   <div class="err" id="err"></div>
 </div>
+<div class="owner-card-wrap"><!--owner-card--></div>
 <script>
   const err = (m) => { document.getElementById('err').textContent = m || ''; };
   document.getElementById('create').onclick = async () => {

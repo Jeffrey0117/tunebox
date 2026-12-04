@@ -6,6 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createStore } from './lib/store.js';
 import { createApp } from './lib/app.js';
+import { startOwnerCard } from 'brand-footer-kit';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -23,7 +24,22 @@ const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'data', 'tunebox.db'
 fs.mkdirSync(path.dirname(DB_PATH), { recursive: true });
 
 const store = createStore(DB_PATH);
-const server = createApp({ store, publicDir: path.join(__dirname, 'public') });
+// 站長卡:清單在作品站的 brand.json,連不到時用 fallback
+const ownerCard = startOwnerCard({
+  url: process.env.BRAND_LIST_URL || 'https://jeffrey0117.github.io/brand.json',
+  fallback: {
+    brand: { name: '切版職人', home: 'https://jeffrey0117.github.io/' },
+    owner: {
+      name: '切版職人',
+      links: [
+        { label: 'Pipee：拖放部署，即時上線', url: 'https://pipee.tw/' },
+        { label: 'Pokkit：隨手一丟就分享', url: 'https://pokkit.pipee.tw/' },
+        { label: '我做的所有東西', url: 'https://jeffrey0117.github.io/' }
+      ]
+    }
+  }
+});
+const server = createApp({ store, publicDir: path.join(__dirname, 'public'), ownerCard });
 
 const purged = store.purge();
 if (purged) console.error(`[tunebox] purged ${purged} idle rooms`);
