@@ -27,6 +27,8 @@ const store = createStore(DB_PATH);
 // 站長卡:清單在作品站的 brand.json,連不到時用 fallback
 const ownerCard = startOwnerCard({
   url: process.env.BRAND_LIST_URL || 'https://jeffrey0117.github.io/brand.json',
+  // 本站網址:手機裡標出「這站」,「看我怎麼做到」也靠它帶 ?from=
+  currentUrl: process.env.PUBLIC_URL || 'https://tunebox.isnowfriend.com/',
   fallback: {
     brand: { name: '切版職人', home: 'https://jeffrey0117.github.io/' },
     owner: {
