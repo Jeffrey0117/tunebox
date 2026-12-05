@@ -45,3 +45,14 @@ test('no owner card configured → placeholder removed', async () => {
     assert.ok(!html.includes('<aside class="bfk-owner"'));
   });
 });
+
+test('the site icon is served (the works dock and browser tabs use it)', async () => {
+  await withServer({}, async (base) => {
+    const res = await fetch(base + '/favicon.svg');
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('content-type'), /image\/svg\+xml/);
+    assert.match(await res.text(), /<svg/);
+    const html = await (await fetch(base + '/')).text();
+    assert.match(html, /<link rel="icon" href="\/favicon\.svg"/);
+  });
+});
