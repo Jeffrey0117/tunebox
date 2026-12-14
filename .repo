@@ -1,0 +1,15 @@
+{
+  "repo": 1,
+  "name": "tunebox",
+  "what": "Room-based shared YouTube jukebox: one phone plays (Bluetooth speaker), others edit the queue and remote-control playback",
+  "kind": "service",
+  "work": {
+    "guide": "README.md",
+    "run": "npm start",
+    "test": "npm test"
+  },
+  "box": {
+    "node": "22",
+    "start": "node server.js"
+  }
+}
